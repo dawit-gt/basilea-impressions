@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Slider from '../components/Slider.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { link, pick, ui, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const shown = (featured.length ? featured : projects).slice(0, 3);
+const hero = shown[0];
+const pair = (await getCollection('beforeAfter')).sort((a, b) => a.data.order - b.data.order)[0];
+---
+<Base lang={lang} title={t.home.title} description={t.home.description}>
+  <section class="dk w">
+    <div class="hero">
+      <div>
+        <p class="eb">{t.brandLine}</p>
+        <h1>{t.motto}</h1>
+        <p class="s lead">{t.home.lead}</p>
+        <div class="actions">
+          <a class="btn" href={link(lang, 'contact')}>{t.startProject}</a>
+          <a class="btn o" href={link(lang, 'projects')}>{t.viewWork}</a>
+        </div>
+      </div>
+      {hero && (
+        <div class="ph">
+          <Image src={hero.data.cover} alt={pick(lang, hero.data.coverAlt, hero.data.coverAltAm)}
+            widths={[480, 800, 1100]} sizes="(min-width: 900px) 45vw, 100vw"
+            loading="eager" fetchpriority="high" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="dk">
+    <ul class="trust">{t.home.trust.map((x) => <li>{x}</li>)}</ul>
+  </section>
+
+  {shown.length > 0 && (
+    <section class="lt">
+      <div class="w">
+        <p class="eb">{t.home.projectsEyebrow}</p>
+        <h2>{t.home.projectsTitle}</h2>
+        <div class="grid g3">{shown.map((p) => <ProjectCard project={p} lang={lang} />)}</div>
+        <a class="eb more" href={link(lang, 'projects')}>{t.home.allProjects} →</a>
+      </div>
+    </section>
+  )}
+
+  {pair && (
+    <section class="dk">
+      <div class="w">
+        <p class="eb">{t.home.baEyebrow}</p>
+        <h2>{t.home.baTitle}</h2>
+        <Slider
+          before={pair.data.before} after={pair.data.after}
+          beforeAlt={pick(lang, pair.data.beforeAlt, pair.data.beforeAltAm)}
+          afterAlt={pick(lang, pair.data.afterAlt, pair.data.afterAltAm)}
+          label={t.slider.label} beforeLabel={t.slider.before} afterLabel={t.slider.after} />
+        <p class="s" style="margin-top:16px">{pick(lang, pair.data.title, pair.data.titleAm)}</p>
+      </div>
+    </section>
+  )}
+
+  <CallToAction lang={lang} />
+</Base>

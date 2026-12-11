@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  before: ImageMetadata; after: ImageMetadata;
+  beforeAlt: string; afterAlt: string;
+  label: string; beforeLabel: string; afterLabel: string;
+}
+const { before, after, beforeAlt, afterAlt, label, beforeLabel, afterLabel } = Astro.props;
+---
+<div class="ba" data-ba>
+  <Image src={after} alt={afterAlt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 1100px, 100vw" loading="lazy" />
+  <Image class="top" src={before} alt={beforeAlt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 1100px, 100vw" loading="lazy" />
+  <span class="tag l">{beforeLabel}</span>
+  <span class="tag r">{afterLabel}</span>
+  <input type="range" min="0" max="100" value="50" aria-label={label} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>('input[type="range"]');
+    const top = el.querySelector<HTMLElement>('.top');
+    if (!range || !top) return;
+    const update = () => { top.style.clipPath = `inset(0 ${100 - Number(range.value)}% 0 0)`; };
+    range.addEventListener('input', update);
+    update();
+  });
+</script>

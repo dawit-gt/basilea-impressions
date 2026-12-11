@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/noto-sans-ethiopic": "^5.3.1",
     "astro": "^7.4.14"
   }
 }

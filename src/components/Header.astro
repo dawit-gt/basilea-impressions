@@ -1,0 +1,51 @@
+---
+import { link, ui, languages, type Lang } from '../i18n/ui';
+import { site, primaryPhone } from '../data/site';
+
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'am' : 'en';
+const items = ['services', 'projects', 'showcase', 'process', 'about', 'contact'] as const;
+const current = (p: string) => path === p || path.startsWith(p + '/');
+---
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href={link(lang)} aria-label={`${site.name} – ${t.nav.home}`}>
+      <b>BASILEA</b><i>IMPRESSIONS</i>
+    </a>
+    <nav class="dn" aria-label={t.nav.main}>
+      {items.map((p) => (
+        <a href={link(lang, p)} aria-current={current(p) ? 'page' : undefined}>{t.nav[p]}</a>
+      ))}
+      <a href={link(other, path)} hreflang={other} lang={other}>{languages[other]}</a>
+      <a class="btn" href={link(lang, 'contact')}>{t.startProject}</a>
+    </nav>
+    <button class="mb" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"
+      data-menu={t.menu} data-close={t.close}>{t.menu}</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet">
+  <a href={link(lang)}>{t.nav.home}</a>
+  {items.map((p) => <a href={link(lang, p)}>{t.nav[p]}</a>)}
+  <a href={link(other, path)} hreflang={other} lang={other}>{languages[other]}</a>
+</div>
+
+<a class="call" href={`tel:${primaryPhone}`}>{t.call}</a>
+
+<script>
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement | null;
+  const sheet = document.getElementById('sheet');
+  if (btn && sheet) {
+    const set = (open: boolean) => {
+      sheet.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.close ?? 'Close' : btn.dataset.menu ?? 'Menu';
+      document.body.classList.toggle('lock', open);
+    };
+    btn.addEventListener('click', () => set(!sheet.classList.contains('open')));
+    sheet.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+</script>

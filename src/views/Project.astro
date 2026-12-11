@@ -1,0 +1,60 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { link, pick, ui, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; entry: CollectionEntry<'projects'> }
+const { lang, entry } = Astro.props;
+const d = entry.data;
+const t = ui[lang];
+const title = pick(lang, d.title, d.titleAm);
+const summary = pick(lang, d.summary, d.summaryAm);
+const og = await getImage({ src: d.cover, width: 1200, format: 'jpg' });
+---
+<Base lang={lang} path={`projects/${entry.id}`} title={`${title} | ${site.name}`} description={summary} image={og.src}>
+  <section class="dk w">
+    <a class="eb" href={link(lang, 'projects')}>← {t.projectsPage.back}</a>
+    <p class="eb">{t.categories[d.category]}</p>
+    <h1 style="font-size:clamp(2.4rem,8vw,4.6rem)">{title}</h1>
+  </section>
+
+  <section class="lt">
+    <div class="w g2">
+      <div class="ph">
+        <Image src={d.cover} alt={pick(lang, d.coverAlt, d.coverAltAm)}
+          widths={[480, 800, 1100]} sizes="(min-width: 900px) 45vw, 100vw" loading="eager" />
+      </div>
+      <div>
+        <p>{summary}</p>
+        {(d.location || d.year) && (
+          <dl>
+            {d.location && <><dt>{t.projectsPage.location}</dt><dd>{d.location}</dd></>}
+            {d.year && <><dt>{t.projectsPage.year}</dt><dd>{d.year}</dd></>}
+          </dl>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {d.gallery.length > 0 && (
+    <section class="dk">
+      <div class="w">
+        <ul class="gal">
+          {d.gallery.map((g) => (
+            <li>
+              <div class="ph">
+                <Image src={g.image} alt={pick(lang, g.alt, g.altAm)}
+                  widths={[400, 700, 1000]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CallToAction lang={lang} title={t.projectsPage.similar} />
+</Base>

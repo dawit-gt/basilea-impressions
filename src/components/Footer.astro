@@ -1,0 +1,37 @@
+---
+import { link, ui, type Lang } from '../i18n/ui';
+import { site, formatPhone } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const explore = ['services', 'projects', 'showcase', 'process', 'about', 'contact'] as const;
+const socials = [
+  ['Instagram', site.instagram],
+  ['TikTok', site.tiktok],
+  ['Telegram', site.telegram],
+  ['WhatsApp', site.whatsapp],
+];
+---
+<footer>
+  <div class="fg">
+    <div>
+      <p class="fh">{site.name}</p>
+      <p>{t.footer.about}</p>
+    </div>
+    <div>
+      <p class="fh">{t.footer.explore}</p>
+      {explore.map((p) => <a href={link(lang, p)}>{t.nav[p]}</a>)}
+    </div>
+    <div>
+      <p class="fh">{t.footer.contact}</p>
+      {site.phones.map((p) => <a href={`tel:${p}`}>{formatPhone(p)}</a>)}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div>
+      <p class="fh">{t.footer.follow}</p>
+      {socials.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}
+    </div>
+  </div>
+  <p class="legal">© {new Date().getFullYear()} {site.name}. {t.footer.registered}</p>
+</footer>

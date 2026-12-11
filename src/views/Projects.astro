@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const cats = [...new Set(projects.map((p) => p.data.category))];
+---
+<Base lang={lang} path="projects" title={t.projectsPage.title} description={t.projectsPage.description}>
+  <section class="dk w">
+    <p class="eb">{t.projectsPage.eyebrow}</p>
+    <h1>{t.projectsPage.h1}</h1>
+    {cats.length > 1 && (
+      <div class="chips" role="group" aria-label={t.projectsPage.filter}>
+        <button type="button" aria-pressed="true" data-filter="all">{t.projectsPage.all}</button>
+        {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{t.categories[c]}</button>)}
+      </div>
+    )}
+  </section>
+  <section class="lt">
+    <div class="w">
+      <div class="grid g3" id="project-grid" style="margin-top:0">
+        {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+  <CallToAction lang={lang} title={t.projectsPage.similar} />
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#project-grid [data-category]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => { card.hidden = !(f === 'all' || card.dataset.category === f); });
+    }),
+  );
+</script>

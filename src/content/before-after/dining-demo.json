@@ -1,0 +1,8 @@
+{
+  "title": "Temporary demo pair, replace in the admin",
+  "before": "../../assets/projects/dining-1.jpg",
+  "beforeAlt": "Dining set, first angle",
+  "after": "../../assets/projects/dining-2.jpg",
+  "afterAlt": "Dining set, second angle",
+  "order": 1
+}

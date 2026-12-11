@@ -1,0 +1,70 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/basilea-impressions
+  branch: main
+
+locale: en
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    media_folder: "../../assets/projects"
+    public_folder: "../../assets/projects"
+    fields:
+      - { label: Title (English), name: title, widget: string }
+      - { label: Title (Amharic አማርኛ), name: titleAm, widget: string, required: false }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Residential, value: residential }
+          - { label: Commercial, value: commercial }
+          - { label: Renovation, value: renovation }
+          - { label: Furniture, value: furniture }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Summary (English), name: summary, widget: text }
+      - { label: Summary (Amharic), name: summaryAm, widget: text, required: false }
+      - { label: Cover photo, name: cover, widget: image }
+      - { label: Cover photo description (English, for screen readers), name: coverAlt, widget: string }
+      - { label: Cover photo description (Amharic), name: coverAltAm, widget: string, required: false }
+      - label: Gallery
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: Photo, name: image, widget: image }
+          - { label: Description (English), name: alt, widget: string }
+          - { label: Description (Amharic), name: altAm, widget: string, required: false }
+      - { label: Show on home page, name: featured, widget: boolean, default: false }
+      - { label: Display order (1 = first), name: order, widget: number, value_type: int, default: 100 }
+
+  - name: before-after
+    label: Before / After slider
+    label_singular: Before / After pair
+    folder: src/content/before-after
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    media_folder: "../../assets/before-after"
+    public_folder: "../../assets/before-after"
+    fields:
+      - { label: Caption (English), name: title, widget: string }
+      - { label: Caption (Amharic), name: titleAm, widget: string, required: false }
+      - { label: Before photo, name: before, widget: image }
+      - { label: Before description (English), name: beforeAlt, widget: string }
+      - { label: Before description (Amharic), name: beforeAltAm, widget: string, required: false }
+      - { label: After photo, name: after, widget: image }
+      - { label: After description (English), name: afterAlt, widget: string }
+      - { label: After description (Amharic), name: afterAltAm, widget: string, required: false }
+      - { label: Display order (1 = shown on home page), name: order, widget: number, value_type: int, default: 100 }
+      

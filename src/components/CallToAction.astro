@@ -1,0 +1,19 @@
+---
+import { link, ui, type Lang } from '../i18n/ui';
+import { site, primaryPhone, formatPhone } from '../data/site';
+
+interface Props { lang: Lang; title?: string }
+const { lang, title } = Astro.props;
+const t = ui[lang];
+---
+<section class="dk rule">
+  <div class="w center">
+    <h2>{title ?? t.motto}</h2>
+    <p class="s" style="margin-top:20px">{t.cta.text}</p>
+    <div class="actions" style="margin-top:32px">
+      <a class="btn" href={link(lang, 'contact')}>{t.startProject}</a>
+      <a class="btn o" href={`tel:${primaryPhone}`}>{t.call} {formatPhone(primaryPhone)}</a>
+      <a class="btn o" href={site.whatsapp} target="_blank" rel="noopener noreferrer">{t.cta.whatsapp}</a>
+    </div>
+  </div>
+</section>

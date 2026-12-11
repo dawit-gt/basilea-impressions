@@ -1,0 +1,18 @@
+{
+  "title": "ABC Car Rental",
+  "titleAm": "ABC Car Rental",
+  "category": "commercial",
+  "summary": "Interior design for ABC Car Rental: reception, lounge and meeting room.",
+  "summaryAm": "ለABC Car Rental የውስጥ ዲዛይን፦ የመቀበያ፣ የእንግዳ ማረፊያ እና የስብሰባ ክፍል።",
+  "cover": "../../assets/projects/abc-1.jpg",
+  "coverAlt": "Reception desk in front of the ABC Car Rental logo wall",
+  "gallery": [
+    { "image": "../../assets/projects/abc-2.jpg", "alt": "Reception desk and logo wall from the side" },
+    { "image": "../../assets/projects/abc-3.jpg", "alt": "Lounge with slatted timber wall and desks" },
+    { "image": "../../assets/projects/abc-4.jpg", "alt": "Meeting room with a timber table and built-in shelving" },
+    { "image": "../../assets/projects/abc-5.jpg", "alt": "Meeting room table seen from above, with shelving behind" },
+    { "image": "../../assets/projects/abc-6.jpg", "alt": "Built-in shelving wall in the meeting room" }
+  ],
+  "featured": true,
+  "order": 1
+}

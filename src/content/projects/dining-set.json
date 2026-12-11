@@ -1,0 +1,12 @@
+{
+  "title": "Dining set",
+  "category": "furniture",
+  "summary": "A walnut-toned dining table with white steel legs, a matching bench and chairs.",
+  "cover": "../../assets/projects/dining-1.jpg",
+  "coverAlt": "Dining table with bench and chairs beside a window with curtains",
+  "gallery": [
+    { "image": "../../assets/projects/dining-2.jpg", "alt": "Dining table, bench and chair from another angle" }
+  ],
+  "featured": true,
+  "order": 3
+}

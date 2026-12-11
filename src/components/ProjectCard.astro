@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { link, pick, ui, type Lang } from '../i18n/ui';
+
+interface Props { project: CollectionEntry<'projects'>; lang: Lang }
+const { project, lang } = Astro.props;
+const d = project.data;
+const t = ui[lang];
+---
+<a class="pc" href={link(lang, `projects/${project.id}`)} data-category={d.category}>
+  <div class="ph">
+    <Image src={d.cover} alt={pick(lang, d.coverAlt, d.coverAltAm)}
+      widths={[400, 700, 1000]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" />
+  </div>
+  <small>{t.categories[d.category]}</small>
+  <h3>{pick(lang, d.title, d.titleAm)}</h3>
+</a>

@@ -1,0 +1,12 @@
+{
+  "title": "Living room furniture",
+  "category": "residential",
+  "summary": "A TV unit with open shelving and a coffee table in white and walnut.",
+  "cover": "../../assets/projects/living-portrait.jpg",
+  "coverAlt": "White and walnut TV unit with shelving and a white coffee table",
+  "gallery": [
+    { "image": "../../assets/projects/living-wide.jpg", "alt": "Living room with a black sofa, TV unit and white coffee table" }
+  ],
+  "featured": true,
+  "order": 2
+}
